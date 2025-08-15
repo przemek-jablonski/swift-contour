@@ -115,21 +115,62 @@ var structure: PackageProperties<Self> {
             .tests(dependencies: [.testingExtras])
           ]
       )
-    case dashboard
-    case store
-    case storeItemDetails
+    
+    // Store – feature containing catalog browsing, search, and cart UI
+    case store:
+      .feature(
+        name: "Store",
+        contents: [
+          .implementation(dependencies: [.network, .analytics]),
+          .tests(dependencies: [])
+        ]
+      )
+
+    // Store Item Details – feature that displays details of any store item
+    // - Depends on `.store` so it can reuse models, routing, and shared UI elements
+    case storeItemDetails:
+      .feature(
+        name: "StoreItemDetails",
+        contents: [
+          .implementation(dependencies: [.store]),
+          .tests(dependencies: [])
+        ]
+      )
   }
 }
 ```
 
-##  Modules
+##  Example structure
 
-// here example structure of a project 
-...
-  
+```text
+MyApp/
+├─ Package.swift
+├─ Sources/
+│  ├─ Common/                      # Core (implementation only)
+│  │  └─ ...
+│  ├─ Network/                     # Core (interface + implementation)
+│  │  ├─ Interface/
+│  │  └─ Implementation/
+│  ├─ DesignSystem/                # Core (implementation only)
+│  │  └─ ...
+│  ├─ Analytics/
+│  │  ├─ Interface/                # Lightweight, no heavy deps
+│  │  └─ Implementation/           # Wraps Firebase/Adobe, etc.
+│  ├─ Login/                       # Feature
+│  │  └─ Implementation/
+│  ├─ Store/                       # Feature
+│  │  └─ Implementation/
+│  └─ StoreItemDetails/            # Feature depending on Store
+│     └─ Implementation/
+└─ Tests/
+   ├─ CommonTests/
+   ├─ NetworkTests/
+   ├─ LoginTests/
+   ├─ StoreTests/
+   └─ StoreItemDetailsTests/
+```
+
 ## Installation
-
   
-
 Because `typed-swift-package-manager` needs to "run" before SPM is able to load any dependencies from remote, the only reasonable way to install this is to paste contents of the `typed-swift-package-manager.swift` into your project's root `Package.swift` file. 
 That way you'll be able to enjoy structures introduced in TSPM in your `Package.swift` file.
