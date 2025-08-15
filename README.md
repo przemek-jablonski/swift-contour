@@ -32,32 +32,34 @@ enum ProjectPackage: ProjectPackageProtocol {
 3. In the `ProjectPackage` describe your projects external dependencies, core and feature modules
 
 ```swift
-// External 3rd-party Dependencies
-case firebase
-case lottie
-case asyncAlgorithms
-
-// Core Modules
-//  - Used as low-level building blocks for features
-//  - Can depend on one another
-//  - Can depend on 3rd-party dependencies
-//  - Cannot depend on Feature Modules
-case common
-case network
-case designSystem
-case analytics
-case persistence
-
-// Feature modules
-//  - Used as a high-level storage for all feature-related code
-//  - Can depend on one another
-//  - Can depend on Core modules
-//  - Can depend on 3rd-party dependencies
-using core modules and optionally external dependencies
-case login
-case dashboard
-case store
-case storeItemDetails
+enum ProjectPackage: ProjectPackageProtocol {
+  // External 3rd-party Dependencies
+  case firebase
+  case lottie
+  case asyncAlgorithms
+  
+  // Core Modules
+  //  - Used as low-level building blocks for features
+  //  - Can depend on one another
+  //  - Can depend on 3rd-party dependencies
+  //  - Cannot depend on Feature Modules
+  case common
+  case network
+  case designSystem
+  case analytics
+  case persistence
+  
+  // Feature modules
+  //  - Used as a high-level storage for all feature-related code
+  //  - Can depend on one another
+  //  - Can depend on Core modules
+  //  - Can depend on 3rd-party dependencies
+  using core modules and optionally external dependencies
+  case login
+  case dashboard
+  case store
+  case storeItemDetails
+}
 ```
 
 4. Fill the `structure` property with details of your modules
@@ -138,36 +140,6 @@ var structure: PackageProperties<Self> {
       )
   }
 }
-```
-
-##  Example structure
-
-```text
-MyApp/
-├─ Package.swift
-├─ Sources/
-│  ├─ Common/                      # Core (implementation only)
-│  │  └─ ...
-│  ├─ Network/                     # Core (interface + implementation)
-│  │  ├─ Interface/
-│  │  └─ Implementation/
-│  ├─ DesignSystem/                # Core (implementation only)
-│  │  └─ ...
-│  ├─ Analytics/
-│  │  ├─ Interface/                # Lightweight, no heavy deps
-│  │  └─ Implementation/           # Wraps Firebase/Adobe, etc.
-│  ├─ Login/                       # Feature
-│  │  └─ Implementation/
-│  ├─ Store/                       # Feature
-│  │  └─ Implementation/
-│  └─ StoreItemDetails/            # Feature depending on Store
-│     └─ Implementation/
-└─ Tests/
-   ├─ CommonTests/
-   ├─ NetworkTests/
-   ├─ LoginTests/
-   ├─ StoreTests/
-   └─ StoreItemDetailsTests/
 ```
 
 ## Installation
